@@ -18,6 +18,7 @@
     <a href="{{ route('offers.create') }}" class="btn btn-outline-primary">Publicar oferta</a>
 @elseif (auth()->user()->role === 'candidate')
     <a href="{{ route('recommendations.index') }}" class="btn btn-primary">Mis recomendaciones</a>
+    <a href="{{ route('applications.mine') }}" class="btn btn-outline-primary">Mis inscripciones</a>
     <a href="{{ route('profile.edit') }}" class="btn btn-outline-primary">Mi perfil</a>
     <a href="{{ route('offers.index') }}" class="btn btn-outline-secondary">Ver todas las ofertas</a>
 @endif

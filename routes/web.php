@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\JobApplicationController;
 use App\Http\Controllers\JobOfferController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecommendationController;
@@ -28,6 +29,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/perfil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/perfil', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/recomendaciones', [RecommendationController::class, 'index'])->name('recommendations.index');
+
+    Route::post('/ofertas/{jobOffer}/inscribirse', [JobApplicationController::class, 'store'])->name('applications.store');
+    Route::get('/mis-inscripciones', [JobApplicationController::class, 'mine'])->name('applications.mine');
+    Route::get('/empresa/ofertas/{jobOffer}/inscritos', [JobApplicationController::class, 'applicants'])->name('applications.applicants');
+    Route::patch('/inscripciones/{jobApplication}', [JobApplicationController::class, 'updateStatus'])->name('applications.update');
 
     Route::get('/empresa/ofertas', [JobOfferController::class, 'mine'])->name('offers.mine');
     Route::get('/ofertas/crear', [JobOfferController::class, 'create'])->name('offers.create');

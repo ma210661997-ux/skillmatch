@@ -33,7 +33,7 @@
                                     <span class="badge text-bg-secondary">Pausada</span>
                                 @endif
                             </td>
-                            <td>{{ $offer->applications_count }}</td>
+                            <td><a href="{{ route('applications.applicants', $offer) }}">{{ $offer->applications_count }} inscritos</a></td>
                             <td class="text-end">
                                 <a href="{{ route('offers.edit', $offer) }}" class="btn btn-outline-primary btn-sm">Editar</a>
                                 <form method="POST" action="{{ route('offers.destroy', $offer) }}" class="d-inline"

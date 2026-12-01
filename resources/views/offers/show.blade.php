@@ -19,9 +19,29 @@
         <p style="white-space: pre-line">{{ $offer->description }}</p>
 
         <h2 class="h6">Habilidades requeridas</h2>
-        @foreach ($offer->skills as $skill)
-            <span class="badge text-bg-primary">{{ $skill->name }}</span>
-        @endforeach
+        <div class="mb-4">
+            @foreach ($offer->skills as $skill)
+                <span class="badge text-bg-primary">{{ $skill->name }}</span>
+            @endforeach
+        </div>
+
+        @auth
+            @if (auth()->user()->role === 'candidate')
+                @php
+                    $applied = auth()->user()->applications()->where('job_offer_id', $offer->id)->exists();
+                @endphp
+                @if ($applied)
+                    <span class="badge text-bg-success fs-6">Ya te has inscrito en esta oferta</span>
+                @else
+                    <form method="POST" action="{{ route('applications.store', $offer) }}">
+                        @csrf
+                        <button class="btn btn-primary">Inscribirme en esta oferta</button>
+                    </form>
+                @endif
+            @endif
+        @else
+            <a href="{{ route('login') }}" class="btn btn-outline-primary">Entra para inscribirte</a>
+        @endauth
     </div>
 </div>
 @endsection
