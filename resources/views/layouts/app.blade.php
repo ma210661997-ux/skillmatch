@@ -11,6 +11,7 @@
     <div class="container">
         <a class="navbar-brand fw-bold" href="{{ route('home') }}">SkillMatch</a>
         <div class="d-flex align-items-center gap-2">
+            <a class="btn btn-link text-white" href="{{ route('offers.index') }}">Ofertas</a>
             @auth
                 <span class="text-white me-2">{{ auth()->user()->name }}</span>
                 <a class="btn btn-light btn-sm" href="{{ route('dashboard') }}">Mi panel</a>
