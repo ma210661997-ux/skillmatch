@@ -13,7 +13,10 @@
     @endswitch
 </p>
 
-@if (auth()->user()->role === 'company')
+@if (auth()->user()->role === 'admin')
+    <a href="{{ route('admin.dashboard') }}" class="btn btn-primary">Panel de administración</a>
+    <a href="{{ route('offers.index') }}" class="btn btn-outline-secondary">Ver ofertas</a>
+@elseif (auth()->user()->role === 'company')
     <a href="{{ route('offers.mine') }}" class="btn btn-primary">Mis ofertas</a>
     <a href="{{ route('offers.create') }}" class="btn btn-outline-primary">Publicar oferta</a>
 @elseif (auth()->user()->role === 'candidate')
